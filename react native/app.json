@@ -1,0 +1,38 @@
+{
+  "expo": {
+    "name": "ARK-E",
+    "slug": "arke-native",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#000000",
+    "icon": "./assets/images/logo_icon.png",
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": false,
+      "backgroundColor": "#000000"
+    },
+    "android": {
+      "package": "com.arke.arkenative",
+      "versionCode": 1,
+      "backgroundColor": "#000000",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/logo_icon_adaptive.png",
+        "backgroundColor": "#000000"
+      }
+    },
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "ARK-E needs access to your photos to attach them to a memory.",
+          "cameraPermission": "ARK-E needs access to your camera to capture a memory."
+        }
+      ],
+      "expo-asset"
+    ]
+  }
+}

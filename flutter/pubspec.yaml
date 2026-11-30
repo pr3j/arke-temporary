@@ -1,0 +1,94 @@
+name: ark_e
+description: "ARK-E — a personal memory archive. Photos, stories, moods, and threaded replies, kept entirely on your device."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.5.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # State management. Chosen over Provider/Bloc for compile-safe providers
+  # and fine-grained rebuild scoping — relevant here since the constellation
+  # view can hold hundreds of memory widgets and we don't want an edit to
+  # one memory rebuilding the whole list.
+  flutter_riverpod: ^2.6.1
+
+  # Local storage. Memories/replies/custom moods are stored as JSON-encoded
+  # values in Hive boxes keyed by id, so a single edit only touches one
+  # record instead of rewriting one giant file (as the web version's
+  # localStorage blob does). No hive_generator/build_runner codegen needed —
+  # we hand-write toJson/fromJson on the models instead, which also makes
+  # the JSON shape easy to keep byte-compatible with the web app's ZIP
+  # archive format.
+  hive: ^2.2.3
+  hive_flutter: ^1.1.0
+  path_provider: ^2.1.5
+
+  # Photos: capture/pick, then compress via the platform's native codec
+  # (faster than pure-Dart re-encoding) before we ever write a file to disk.
+  image_picker: ^1.1.2
+  flutter_image_compress: ^2.3.0
+
+  # Archive (.zip) export/import — the mobile equivalent of JSZip on web.
+  # Kept byte-compatible with the web app's memories.json format so a .zip
+  # exported from one can be imported into the other.
+  archive: ^3.6.1
+  path: ^1.9.0
+  share_plus: ^10.1.4
+  file_picker: ^8.1.6
+
+  # i18n. Loads the same nested-JSON shape as the web app's i18next locale
+  # files (same keys), so translations only need porting once.
+  easy_localization: ^3.0.7
+  intl: ^0.20.2
+
+  uuid: ^4.5.1
+  cupertino_icons: ^1.0.8
+  url_launcher: ^6.3.1
+
+  # Only used for MemoryView's generic-link preview fetch (RichLinkCard /
+  # fetchOG in web's MemoryView.tsx) — the single documented network
+  # exception in the app's privacy story (see README's "data privacy"
+  # table: only fires for a link the user pastes, only for that one URL,
+  # through the same public CORS proxy the web app uses,
+  # api.allorigins.win). Nothing else in this app makes a network request.
+  http: ^1.2.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+  flutter_launcher_icons: ^0.14.1
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/translations/
+    - assets/textures/
+    - assets/images/
+
+  # Populated once a distinctive font is chosen — see ARCHITECTURE.md's
+  # Typography section for why this app deliberately doesn't have one yet
+  # (system monospace, matching the web app exactly).
+  # fonts:
+  #   - family: ArkEMono
+  #     fonts:
+  #       - asset: assets/fonts/SomeMono-Regular.ttf
+
+# App launcher icon config — logo_icon.png is the pre-made rounded-square
+# black-background version (Asset_8 from the logo designer), already in the
+# right shape for a launcher icon. Not run yet: needs
+# `dart run flutter_launcher_icons` with a real Flutter SDK, which the
+# sandbox this was written in doesn't have. Safe to run once you can build
+# locally — it only touches android/ and ios/ icon assets.
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: assets/images/logo_icon.png
+  adaptive_icon_background: "#000000"
+  adaptive_icon_foreground: assets/images/logo_icon_adaptive.png
+
